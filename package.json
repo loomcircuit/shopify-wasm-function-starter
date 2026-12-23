@@ -1,0 +1,13 @@
+{
+  "name": "shopify-wasm-function-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shopify Delivery Customization Function GraphQL query and pure rule evaluator for hiding, renaming, and reordering shipping methods.",
+  "main": "src/evaluator.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

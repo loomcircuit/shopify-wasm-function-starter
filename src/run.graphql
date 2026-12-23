@@ -1,0 +1,48 @@
+query RunInput($restrictedTags: [String!]!) {
+  cart {
+    cost {
+      subtotalAmount {
+        amount
+        currencyCode
+      }
+    }
+    lines {
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          weight
+          weightUnit
+          product {
+            productType
+            hasAnyTag(tags: $restrictedTags)
+          }
+        }
+      }
+    }
+    deliveryGroups {
+      deliveryAddress {
+        address1
+        address2
+        city
+        provinceCode
+        countryCode
+        zip
+      }
+      deliveryOptions {
+        handle
+        title
+        cost {
+          amount
+          currencyCode
+        }
+      }
+    }
+  }
+  deliveryCustomization {
+    metafield(namespace: "$app:delivery-rules", key: "function-configuration") {
+      value
+    }
+  }
+}
